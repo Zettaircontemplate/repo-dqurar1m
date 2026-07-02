@@ -85,6 +85,9 @@ class Product:
     @classmethod
     def from_dict(cls, data: dict) -> "Product":
         """Create a Product from a dictionary."""
+        for key in ("name", "price", "sku"):
+            if key not in data:
+                raise ValueError(f"Missing required field: {key}")
         return cls(
             name=data["name"],
             price=data["price"],

@@ -51,28 +51,28 @@ class ProductService:
     def update_price(self, sku: str, new_price: float) -> bool:
         """Update a product's price."""
         product = self.get_product(sku)
-        if product:
-            if new_price < 0:
-                raise ValueError("Price cannot be negative")
-            product.price = new_price
-            return True
-        return False
+        if not product:
+            raise ValueError(f"Product not found: {sku}")
+        if new_price < 0:
+            raise ValueError("Price cannot be negative")
+        product.price = new_price
+        return True
 
     def update_stock(self, sku: str, quantity_change: int) -> bool:
         """Update a product's stock quantity."""
         product = self.get_product(sku)
-        if product:
-            product.update_quantity(quantity_change)
-            return True
-        return False
+        if not product:
+            raise ValueError(f"Product not found: {sku}")
+        product.update_quantity(quantity_change)
+        return True
 
     def apply_discount(self, sku: str, discount_percent: float) -> bool:
         """Apply a discount to a product."""
         product = self.get_product(sku)
-        if product:
-            product.apply_discount(discount_percent)
-            return True
-        return False
+        if not product:
+            raise ValueError(f"Product not found: {sku}")
+        product.apply_discount(discount_percent)
+        return True
 
     def list_products(
         self, category: Optional[str] = None, in_stock_only: bool = False

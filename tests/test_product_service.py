@@ -68,7 +68,8 @@ class TestUpdatePrice:
 
     def test_update_price_nonexistent(self):
         service = ProductService()
-        assert service.update_price("NONE", 10.0) is False
+        with pytest.raises(ValueError, match="Product not found"):
+            service.update_price("NONE", 10.0)
 
     def test_update_price_negative_raises(self):
         service = ProductService()
@@ -92,7 +93,8 @@ class TestUpdateStock:
 
     def test_update_stock_nonexistent(self):
         service = ProductService()
-        assert service.update_stock("NONE", 5) is False
+        with pytest.raises(ValueError, match="Product not found"):
+            service.update_stock("NONE", 5)
 
     def test_update_stock_below_zero_raises(self):
         service = ProductService()
@@ -110,7 +112,8 @@ class TestApplyDiscount:
 
     def test_apply_discount_nonexistent(self):
         service = ProductService()
-        assert service.apply_discount("NONE", 10.0) is False
+        with pytest.raises(ValueError, match="Product not found"):
+            service.apply_discount("NONE", 10.0)
 
 
 class TestListProducts:

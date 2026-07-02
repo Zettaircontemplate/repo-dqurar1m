@@ -163,3 +163,15 @@ class TestProductSerialization:
         assert product.name == "Widget"
         assert product.quantity == 0
         assert product.category == "general"
+
+    def test_from_dict_missing_name(self):
+        with pytest.raises(ValueError, match="Missing required field: name"):
+            Product.from_dict({"price": 10.0, "sku": "WDG-001"})
+
+    def test_from_dict_missing_price(self):
+        with pytest.raises(ValueError, match="Missing required field: price"):
+            Product.from_dict({"name": "Widget", "sku": "WDG-001"})
+
+    def test_from_dict_missing_sku(self):
+        with pytest.raises(ValueError, match="Missing required field: sku"):
+            Product.from_dict({"name": "Widget", "price": 10.0})

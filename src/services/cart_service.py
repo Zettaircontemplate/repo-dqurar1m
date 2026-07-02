@@ -66,7 +66,9 @@ class CartService:
             raise ValueError(f"Item not in cart: {sku}")
 
         product = self._product_service.get_product(sku)
-        if product and quantity > product.quantity:
+        if not product:
+            raise ValueError(f"Product no longer exists in catalog: {sku}")
+        if quantity > product.quantity:
             raise ValueError("Not enough stock available")
 
         self._items[sku].quantity = quantity

@@ -52,26 +52,26 @@ class UserService:
     def deactivate_user(self, username: str) -> bool:
         """Deactivate a user account."""
         user = self.get_user(username)
-        if user:
-            user.deactivate()
-            return True
-        return False
+        if not user:
+            raise ValueError(f"User not found: {username}")
+        user.deactivate()
+        return True
 
     def activate_user(self, username: str) -> bool:
         """Activate a user account."""
         user = self.get_user(username)
-        if user:
-            user.activate()
-            return True
-        return False
+        if not user:
+            raise ValueError(f"User not found: {username}")
+        user.activate()
+        return True
 
     def promote_user(self, username: str, role: str) -> bool:
         """Promote a user to a new role."""
         user = self.get_user(username)
-        if user:
-            user.promote(role)
-            return True
-        return False
+        if not user:
+            raise ValueError(f"User not found: {username}")
+        user.promote(role)
+        return True
 
     def search_users(self, query: str) -> list[User]:
         """Search users by username or email."""

@@ -52,7 +52,8 @@ class TestUserServiceExtended:
 
     def test_deactivate_nonexistent_user(self):
         service = UserService()
-        assert service.deactivate_user("nobody") is False
+        with pytest.raises(ValueError, match="User not found"):
+            service.deactivate_user("nobody")
 
     def test_activate_user(self):
         service = UserService()
@@ -64,7 +65,8 @@ class TestUserServiceExtended:
 
     def test_activate_nonexistent_user(self):
         service = UserService()
-        assert service.activate_user("nobody") is False
+        with pytest.raises(ValueError, match="User not found"):
+            service.activate_user("nobody")
 
     def test_promote_user(self):
         service = UserService()
@@ -75,7 +77,8 @@ class TestUserServiceExtended:
 
     def test_promote_nonexistent_user(self):
         service = UserService()
-        assert service.promote_user("nobody", "admin") is False
+        with pytest.raises(ValueError, match="User not found"):
+            service.promote_user("nobody", "admin")
 
     def test_search_users_by_username(self):
         service = UserService()

@@ -60,15 +60,30 @@ class User:
     @classmethod
     def from_dict(cls, data: dict) -> "User":
         """Create a User from a dictionary."""
-        return cls(
-            username=data["username"],
-            email=data["email"],
-            created_at=datetime.fromisoformat(data["created_at"]),
-            updated_at=(
+        for key in ("username", "email", "created_at"):
+            if key not in data:
+                raise ValueError(f"Missing required field: {key}")
+        try:
+            created_at = datetime.fromisoformat(data["created_at"])
+        except (ValueError, TypeError) as exc:
+            raise ValueError(
+                f"Invalid created_at format: {data['created_at']}"
+            ) from exc
+        try:
+            updated_at = (
                 datetime.fromisoformat(data["updated_at"])
                 if data.get("updated_at")
                 else None
-            ),
+            )
+        except (ValueError, TypeError) as exc:
+            raise ValueError(
+                f"Invalid updated_at format: {data['updated_at']}"
+            ) from exc
+        return cls(
+            username=data["username"],
+            email=data["email"],
+            created_at=created_at,
+            updated_at=updated_at,
             is_active=data.get("is_active", True),
             role=data.get("role", "user"),
         )

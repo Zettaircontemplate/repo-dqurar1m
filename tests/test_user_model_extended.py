@@ -53,3 +53,40 @@ class TestUserExtended:
         assert user.updated_at is None
         assert user.is_active is True
         assert user.role == "user"
+
+    def test_from_dict_missing_username(self):
+        with pytest.raises(ValueError, match="Missing required field: username"):
+            User.from_dict(
+                {"email": "test@example.com", "created_at": "2024-01-01T00:00:00"}
+            )
+
+    def test_from_dict_missing_email(self):
+        with pytest.raises(ValueError, match="Missing required field: email"):
+            User.from_dict(
+                {"username": "testuser", "created_at": "2024-01-01T00:00:00"}
+            )
+
+    def test_from_dict_missing_created_at(self):
+        with pytest.raises(ValueError, match="Missing required field: created_at"):
+            User.from_dict({"username": "testuser", "email": "test@example.com"})
+
+    def test_from_dict_invalid_created_at(self):
+        with pytest.raises(ValueError, match="Invalid created_at format"):
+            User.from_dict(
+                {
+                    "username": "testuser",
+                    "email": "test@example.com",
+                    "created_at": "not-a-date",
+                }
+            )
+
+    def test_from_dict_invalid_updated_at(self):
+        with pytest.raises(ValueError, match="Invalid updated_at format"):
+            User.from_dict(
+                {
+                    "username": "testuser",
+                    "email": "test@example.com",
+                    "created_at": "2024-01-01T00:00:00",
+                    "updated_at": "not-a-date",
+                }
+            )
