@@ -9,12 +9,24 @@ from typing import Optional
 class User:
     """Represents a user in the system."""
 
+    VALID_ROLES = ("user", "moderator", "admin")
+
     username: str
     email: str
     created_at: datetime = field(default_factory=datetime.now)
     updated_at: Optional[datetime] = None
     is_active: bool = True
     role: str = "user"
+
+    def __post_init__(self):
+        if not self.username or not isinstance(self.username, str):
+            raise ValueError("Username must be a non-empty string")
+        if not self.email or not isinstance(self.email, str):
+            raise ValueError("Email must be a non-empty string")
+        if self.role not in self.VALID_ROLES:
+            raise ValueError(
+                f"Invalid role: {self.role}. Must be one of {list(self.VALID_ROLES)}"
+            )
 
     def deactivate(self) -> None:
         """Deactivate the user account."""

@@ -21,6 +21,10 @@ class Product:
     tags: list = field(default_factory=list)
 
     def __post_init__(self):
+        if not self.name or not isinstance(self.name, str):
+            raise ValueError("Product name must be a non-empty string")
+        if not self.sku or not isinstance(self.sku, str):
+            raise ValueError("SKU must be a non-empty string")
         if self.price < 0:
             raise ValueError("Price cannot be negative")
         if self.quantity < 0:

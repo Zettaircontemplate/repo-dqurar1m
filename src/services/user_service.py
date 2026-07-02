@@ -12,12 +12,18 @@ class UserService:
     def __init__(self):
         self._users: dict[str, User] = {}
 
+    VALID_ROLES = ("user", "moderator", "admin")
+
     def create_user(self, username: str, email: str, role: str = "user") -> User:
         """Create a new user."""
         if not validate_username(username):
             raise ValueError(f"Invalid username: {username}")
         if not validate_email(email):
             raise ValueError(f"Invalid email: {email}")
+        if role not in self.VALID_ROLES:
+            raise ValueError(
+                f"Invalid role: {role}. Must be one of {list(self.VALID_ROLES)}"
+            )
         if username in self._users:
             raise ValueError(f"Username already exists: {username}")
 
